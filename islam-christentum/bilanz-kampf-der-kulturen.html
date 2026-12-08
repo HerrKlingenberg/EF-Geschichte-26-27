@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kampf der Kulturen? – Bilanz der Reihe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3efe6;--paper:#fffcf5;--ink:#172936;--soft:#4d5e66;--blue:#1F3864;--blue2:#DEEAF6;
+  --line:#d3d8d3;--ok:#226141;--okbg:#e2f1e7;--no:#9c322d;--nobg:#f8e7e2;--gold:#f6cf73;
+  --sans:"Source Sans 3",system-ui,sans-serif;--serif:"Source Serif 4",Georgia,serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans)}
+header{background:var(--blue);color:#fdf8eb;padding:14px clamp(16px,4vw,48px);position:sticky;top:0;z-index:5}
+header .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+header h1{font:600 1.15rem var(--serif);margin:0}
+#saved{font-size:.85rem;opacity:.85}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+nav button{background:transparent;border:1px solid #6b7fa3;color:#fdf8eb;border-radius:999px;padding:5px 13px;font:600 .92rem var(--sans);cursor:pointer}
+nav button.on{background:var(--gold);color:var(--blue);border-color:var(--gold)}
+nav button .tick{margin-left:4px}
+main{max-width:880px;margin:0 auto;padding:24px clamp(14px,4vw,40px) 80px}
+section{display:none}section.on{display:block}
+h2{font:700 1.6rem var(--serif);color:var(--blue);margin:.2em 0 .4em}
+.lead{color:var(--soft);margin:0 0 18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0;box-shadow:0 3px 0 rgb(23 43 58/.05)}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:600 1rem var(--sans);cursor:pointer}
+.btn.alt{background:var(--blue2);color:var(--blue)}
+.btn:focus-visible,nav button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #2E75B6;outline-offset:2px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+/* Start */
+.hero{text-align:center;padding:30px 0 10px}
+.hero .q{font:700 clamp(1.8rem,5vw,2.8rem)/1.15 var(--serif);color:var(--blue)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:26px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.tile b{display:block;font:700 1.1rem var(--serif);color:var(--blue)}
+.tile span{color:var(--soft);font-size:.92rem}
+.tile .st{float:right;font-size:.85rem;color:var(--ok);font-weight:700}
+/* Zeitstrahl */
+.ev{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0}
+.ev .yr{min-width:64px;font-weight:700;color:var(--blue)}
+.ev .tx{flex:1}
+.ev .mv{display:flex;gap:4px}
+.ev .mv button{border:1px solid var(--line);background:#fff;border-radius:6px;width:34px;height:30px;cursor:pointer;font-size:1rem}
+.ev.ok{background:var(--okbg);border-color:#9cc8ab}.ev.no{background:var(--nobg);border-color:#e0a59c}
+/* Begriffe */
+.pair{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.pair b{color:var(--blue)}
+select,textarea,input[type=text]{font:inherit;color:inherit;border:1px solid #b9c2c6;border-radius:8px;padding:7px 9px;background:#fff;width:100%}
+textarea{min-height:84px;resize:vertical}
+.pair.ok select{background:var(--okbg)}.pair.no select{background:var(--nobg)}
+/* Quellen */
+blockquote{font:italic 1.05rem/1.5 var(--serif);margin:0 0 10px;padding-left:14px;border-left:4px solid var(--blue2)}
+.fb{font-size:.92rem;margin-top:8px;padding:8px 10px;border-radius:8px;display:none}
+.fb.show{display:block}.fb.ok{background:var(--okbg);color:var(--ok)}.fb.no{background:var(--nobg);color:var(--no)}
+.scale{display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--soft);margin-top:8px}
+.scale input{flex:1;accent-color:var(--blue)}
+.ds{display:flex;gap:8px;align-items:baseline}
+.ds .n{background:var(--blue);color:#fff;border-radius:6px;padding:1px 8px;font-weight:700;font-size:.9rem}
+.ds .t{font-weight:700}
+.small{font-size:.88rem;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{background:var(--blue2);color:var(--blue);border:0;border-radius:999px;padding:4px 11px;font:600 .88rem var(--sans);cursor:pointer}
+.score{font-weight:700;margin-left:8px}
+.hidden{display:none}
+#codebox{font-family:ui-monospace,monospace;font-size:.8rem;min-height:70px}
+@media print{header,nav,.btns,.btn{display:none!important}section{display:block!important;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <div class="row"><h1>Kampf der Kulturen? · Bilanz</h1><span id="saved">Arbeitsstand wird automatisch gespeichert</span></div>
+  <nav id="nav"></nav>
+</header>
+<main>
+
+<section id="start" class="on">
+  <div class="hero">
+    <div class="q">Islam und Christentum –<br>ein Kampf der Kulturen?</div>
+    <p class="lead">Neun Doppelstunden. Jetzt ziehen Sie Bilanz.</p>
+    <button class="btn" data-go="zeit">Los geht’s</button>
+  </div>
+  <div class="tiles" id="tiles"></div>
+  <div class="card small" style="margin-top:26px">
+    Reihenfolge frei wählbar. Ihr Arbeitsstand bleibt in diesem Browser erhalten. Für ein anderes Gerät: unter „Fazit“ einen Sicherungscode erzeugen.
+  </div>
+</section>
+
+<section id="zeit">
+  <h2>1 · Zeitstrahl</h2>
+  <p class="lead">Bringen Sie die Ereignisse in die richtige Reihenfolge (älteste oben).</p>
+  <div id="evs"></div>
+  <div class="btns"><button class="btn" id="evCheck">Prüfen</button><button class="btn alt" id="evShow">Jahreszahlen zeigen</button><button class="btn alt" id="evMix">Neu mischen</button><span class="score" id="evScore"></span></div>
+</section>
+
+<section id="begriffe">
+  <h2>2 · Begriffe</h2>
+  <p class="lead">Ordnen Sie jedem Begriff die passende Erklärung zu.</p>
+  <div class="card" id="pairs"></div>
+  <div class="btns"><button class="btn" id="bgCheck">Prüfen</button><span class="score" id="bgScore"></span></div>
+</section>
+
+<section id="quellen">
+  <h2>3 · Quellen-Check</h2>
+  <p class="lead">Wer sagt das? Und: Feindbild oder Respekt?</p>
+  <div id="qs"></div>
+</section>
+
+<section id="urteil">
+  <h2>4 · Ihr Urteil je Doppelstunde</h2>
+  <p class="lead">Wo zeigt sich ein Kampf der Religionen – und wo eher Austausch oder Machtpolitik?</p>
+  <div id="urt"></div>
+</section>
+
+<section id="fazit">
+  <h2>5 · Fazit</h2>
+  <p class="lead">Ihre Antwort auf die Leitfrage der Reihe.</p>
+  <div class="card">
+    <div class="small">Satzbausteine (antippen zum Einfügen):</div>
+    <div class="chips" id="chips"></div>
+    <textarea id="fazitText" style="min-height:220px" placeholder="Die Formel „Kampf der Kulturen“ trifft …"></textarea>
+  </div>
+  <div class="btns">
+    <button class="btn" id="copyAll">Alles als Text kopieren</button>
+    <button class="btn alt" onclick="window.print()">Drucken / als PDF</button>
+  </div>
+  <div class="card">
+    <b>Sicherungscode</b>
+    <p class="small">Code erzeugen, kopieren und auf einem anderen Gerät hier einfügen.</p>
+    <textarea id="codebox" placeholder="Code hier einfügen …"></textarea>
+    <div class="btns"><button class="btn alt" id="mkCode">Code erzeugen</button><button class="btn alt" id="useCode">Code laden</button><button class="btn alt" id="reset">Alles zurücksetzen</button></div>
+    <div class="fb" id="codeFb"></div>
+  </div>
+</section>
+
+</main>
+<script>
+const KEY="ic-bilanz-v1";
+const SECTIONS=[["start","Start"],["zeit","Zeitstrahl"],["begriffe","Begriffe"],["quellen","Quellen"],["urteil","Urteil"],["fazit","Fazit"]];
+const EVENTS=[
+ ["um 830","Im „Haus der Weisheit“ in Bagdad werden griechische Schriften ins Arabische übersetzt."],
+ ["1075","Papst Gregor VII. hält im „Dictatus Papae“ den Vorrang des Papstes fest."],
+ ["1077","Heinrich IV. bittet in Canossa um Lösung vom Kirchenbann."],
+ ["1085","Toledo fällt an Kastilien – später Zentrum der Übersetzer."],
+ ["1095","Papst Urban II. ruft in Clermont zum Kreuzzug auf."],
+ ["1099","Kreuzfahrer erobern Jerusalem."],
+ ["1122","Wormser Konkordat beendet den Investiturstreit."],
+ ["1187","Saladin erobert Jerusalem zurück."],
+ ["1204","Kreuzfahrer plündern das christliche Konstantinopel."],
+ ["1291","Akkon, die letzte Kreuzfahrerstadt, fällt."],
+ ["1453","Mehmed II. erobert Konstantinopel."],
+ ["1529","Erste Belagerung Wiens durch die Osmanen."],
+ ["1683","Zweite Belagerung Wiens scheitert."]
+];
+const TERMS=[
+ ["Kalif","Nachfolger des Propheten; Oberhaupt der muslimischen Gemeinschaft"],
+ ["Sultan","Inhaber der weltlichen Macht, oft neben einem Kalifen"],
+ ["Dhimmi","geschützte Andersgläubige (Juden, Christen) unter muslimischer Herrschaft"],
+ ["Dschizya","Kopfsteuer, die Dhimmi für ihren Schutz zahlen"],
+ ["Investitur","Einsetzung eines Bischofs mit Ring und Stab"],
+ ["Simonie","Kauf und Verkauf von Kirchenämtern"],
+ ["Kirchenbann","Ausschluss aus der Gemeinschaft der Kirche"],
+ ["Ablass","Nachlass von Sündenstrafen, z. B. für Kreuzzugsteilnehmer"],
+ ["Kreuzfahrerstaaten","christliche Herrschaften in Syrien und Palästina nach 1099"],
+ ["Knabenlese","Aushebung christlicher Jungen für Heer und Verwaltung der Osmanen"],
+ ["Janitscharen","Elitesoldaten des Sultans"],
+ ["Haus der Weisheit","Gelehrtenzentrum in Bagdad, Ort vieler Übersetzungen"]
+];
+const AUTHORS=["Fulcher von Chartres (Kreuzfahrer)","Usama ibn Munqidh (syrischer Emir)","Papst Gregor VII.","Martin Luther","Ogier Ghiselin de Busbecq (Gesandter)","Kalif Umar (Vertrag mit Christen)"];
+const QUOTES=[
+ {q:"Denn wir, die wir Abendländer waren, sind nun Orientalen geworden.",a:0,ds:8,why:"Fulcher beschreibt um 1125, wie sich die Siedler im Heiligen Land an das Leben im Orient angepasst haben."},
+ {q:"Wer sich mit den Franken auskennt, sieht in ihnen Tiere, die nur Tapferkeit und Kampfeslust besitzen.",a:1,ds:8,why:"Usama spottet über die Franken – kennt aber auch einzelne, mit denen er befreundet ist."},
+ {q:"Ich untersage König Heinrich die Herrschaft über das ganze Reich der Deutschen und Italiens.",a:2,ds:5,why:"Mit dem Bann 1076 greift der Papst direkt in die weltliche Herrschaft ein."},
+ {q:"Der Türke ist unseres Herrgotts Zornrute und des Teufels Diener.",a:3,ds:9,why:"Luther deutet die Osmanen 1529 als Strafe Gottes – aber den Krieg sieht er als Aufgabe des Kaisers, nicht des Papstes."},
+ {q:"Auf ihrer Seite stehen Disziplin, Ausdauer, Nüchternheit; auf unserer: Verschwendung, Zügellosigkeit, Trunkenheit.",a:4,ds:9,why:"Busbecq nutzt das osmanische Vorbild, um Missstände im eigenen Land zu kritisieren."},
+ {q:"Wir werden in unseren Städten keine neuen Kirchen bauen und unsere Kreuze nicht öffentlich zeigen.",a:5,ds:7,why:"Im Umar-Vertrag versprechen Christen Unterordnung – im Gegenzug erhalten sie Schutz."}
+];
+const DS=[
+ ["Wissen wandert","Wissenschaft und Kultur im Austausch"],
+ ["Orientalische Ärzte","Medizin zwischen Bagdad und Europa"],
+ ["Gott will es!","Der Aufruf zum Kreuzzug 1095"],
+ ["Warum sie loszogen","Motive der Kreuzfahrer"],
+ ["Papst oder König?","Investiturstreit und Canossa"],
+ ["Kalif und Sultan","Religion und Herrschaft im Islam"],
+ ["Geschützt, aber nicht gleich","Juden und Christen unter muslimischer Herrschaft"],
+ ["Fremdkörper oder Nachbarn?","Kreuzritter im Orient"],
+ ["Angstgegner und Vorbild","Das Osmanische Reich und Europa"]
+];
+const CHIPS=["Für einen „Kampf der Kulturen“ spricht, dass …","Dagegen zeigt sich in …, dass …","Besonders deutlich wird das am Beispiel …","Oft ging es weniger um Religion als um …","Die Formel „Kampf der Kulturen“ ist daher …, weil …"];
+
+let S=load();
+function blank(){return{order:null,showYears:false,terms:{},quotes:{},rate:{},urt:{},why:{},fazit:"",done:{}}}
+function load(){try{return Object.assign(blank(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){return blank()}}
+let tmr;function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+ const el=document.getElementById("saved");el.textContent="Gespeichert ✓";clearTimeout(tmr);tmr=setTimeout(()=>el.textContent="Arbeitsstand wird automatisch gespeichert",1500);renderNav();renderTiles();}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const $=id=>document.getElementById(id);
+
+function progress(id){
+ if(id==="zeit")return S.done.zeit?1:0;
+ if(id==="begriffe")return Object.keys(S.terms).length/TERMS.length;
+ if(id==="quellen")return Object.keys(S.quotes).length/QUOTES.length;
+ if(id==="urteil")return Object.keys(S.urt).length/DS.length;
+ if(id==="fazit")return S.fazit.trim().length>80?1:0;
+ return 0}
+function renderNav(){const cur=(document.querySelector("section.on")||{}).id;
+ $("nav").innerHTML=SECTIONS.map(([id,l])=>`<button data-go="${id}" class="${id===cur?"on":""}">${l}${progress(id)>=1?'<span class="tick">✓</span>':""}</button>`).join("")}
+function renderTiles(){const desc={zeit:"13 Ereignisse ordnen",begriffe:"12 Begriffe zuordnen",quellen:"6 Zitate prüfen",urteil:"9 Doppelstunden einordnen",fazit:"Ihre Antwort + Sicherung"};
+ $("tiles").innerHTML=SECTIONS.slice(1).map(([id,l],i)=>{const p=Math.round(progress(id)*100);return `<button class="tile" data-go="${id}"><span class="st">${p?p+" %":""}</span><b>${i+1} · ${l}</b><span>${desc[id]}</span></button>`}).join("")}
+function go(id){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));S.last=id;save();window.scrollTo(0,0)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
+
+/* Zeitstrahl */
+function renderEvs(marks){if(!S.order)S.order=shuffle(EVENTS.map((_,i)=>i));
+ $("evs").innerHTML=S.order.map((ix,pos)=>{const m=marks?(marks[pos]?"ok":"no"):"";
+  return `<div class="ev ${m}"><span class="yr">${S.showYears||marks?EVENTS[ix][0]:"?"}</span><span class="tx">${EVENTS[ix][1]}</span><span class="mv"><button aria-label="nach oben" data-up="${pos}">▲</button><button aria-label="nach unten" data-dn="${pos}">▼</button></span></div>`}).join("")}
+$("evs").addEventListener("click",e=>{const u=e.target.dataset.up,d=e.target.dataset.dn;let p=u!==undefined?+u:d!==undefined?+d:null;if(p===null)return;
+ const q=u!==undefined?p-1:p+1;if(q<0||q>=S.order.length)return;[S.order[p],S.order[q]]=[S.order[q],S.order[p]];$("evScore").textContent="";save();renderEvs()});
+$("evCheck").onclick=()=>{const marks=S.order.map((ix,pos)=>ix===pos);const n=marks.filter(Boolean).length;renderEvs(marks);
+ $("evScore").textContent=`${n} von ${EVENTS.length} an der richtigen Stelle`+(n===EVENTS.length?" – perfekt!":"");if(n===EVENTS.length){S.done.zeit=1;save()}};
+$("evShow").onclick=()=>{S.showYears=!S.showYears;save();renderEvs()};
+$("evMix").onclick=()=>{S.order=shuffle(EVENTS.map((_,i)=>i));S.done.zeit=0;$("evScore").textContent="";save();renderEvs()};
+
+/* Begriffe */
+const DEFS=shuffle(TERMS.map((_,i)=>i));
+function renderPairs(check){let n=0;
+ $("pairs").innerHTML=TERMS.map(([t],i)=>{const v=S.terms[i];const ok=v!==undefined&&+v===i;if(ok)n++;
+  return `<div class="pair ${check&&v!==undefined?(ok?"ok":"no"):""}"><b>${t}</b><select data-t="${i}"><option value="">– Erklärung wählen –</option>${DEFS.map(d=>`<option value="${d}" ${+v===d&&v!==undefined&&v!==""?"selected":""}>${TERMS[d][1]}</option>`).join("")}</select></div>`}).join("");
+ if(check)$("bgScore").textContent=`${n} von ${TERMS.length} richtig`}
+$("pairs").addEventListener("change",e=>{const i=e.target.dataset.t;if(e.target.value==="")delete S.terms[i];else S.terms[i]=e.target.value;$("bgScore").textContent="";save()});
+$("bgCheck").onclick=()=>renderPairs(true);
+
+/* Quellen */
+function renderQs(){$("qs").innerHTML=QUOTES.map((o,i)=>{const v=S.quotes[i];const r=S.rate[i]??50;
+ return `<div class="card"><blockquote>„${o.q}“</blockquote>
+ <select data-q="${i}"><option value="">– Wer sagt das? –</option>${AUTHORS.map((a,j)=>`<option value="${j}" ${v!==undefined&&+v===j?"selected":""}>${a}</option>`).join("")}</select>
+ <div class="fb ${v!==undefined?"show "+(+v===o.a?"ok":"no"):""}" id="fb${i}">${v===undefined?"":(+v===o.a?"Richtig. "+o.why+" (DS "+o.ds+")":"Noch nicht. Tipp: Doppelstunde "+o.ds+".")}</div>
+ <div class="scale"><span>Feindbild</span><input type="range" min="0" max="100" value="${r}" data-r="${i}" aria-label="Feindbild oder Respekt"><span>Respekt</span></div></div>`}).join("")}
+$("qs").addEventListener("change",e=>{const t=e.target;if(t.dataset.q!==undefined){if(t.value==="")delete S.quotes[t.dataset.q];else S.quotes[t.dataset.q]=t.value;save();renderQs()}});
+$("qs").addEventListener("input",e=>{const t=e.target;if(t.dataset.r!==undefined){S.rate[t.dataset.r]=+t.value;save()}});
+
+/* Urteil */
+function renderUrt(){$("urt").innerHTML=DS.map(([t,s],i)=>{const v=S.urt[i]??50;
+ return `<div class="card"><div class="ds"><span class="n">DS ${i+1}</span><span class="t">${t}</span></div><div class="small">${s}</div>
+ <div class="scale"><span>Kampf der Religionen</span><input type="range" min="0" max="100" value="${v}" data-u="${i}" aria-label="Einordnung DS ${i+1}"><span>Austausch / Macht&shy;politik</span></div>
+ <input type="text" data-w="${i}" placeholder="Kurz begründen …" value="${(S.why[i]||"").replace(/"/g,"&quot;")}"></div>`}).join("")}
+$("urt").addEventListener("input",e=>{const t=e.target;if(t.dataset.u!==undefined)S.urt[t.dataset.u]=+t.value;if(t.dataset.w!==undefined)S.why[t.dataset.w]=t.value;save()});
+
+/* Fazit */
+$("chips").innerHTML=CHIPS.map(c=>`<button class="chip">${c}</button>`).join("");
+$("chips").addEventListener("click",e=>{if(!e.target.classList.contains("chip"))return;const ta=$("fazitText");ta.value+=(ta.value&&!/\s$/.test(ta.value)?" ":"")+e.target.textContent+" ";S.fazit=ta.value;save();ta.focus()});
+$("fazitText").addEventListener("input",e=>{S.fazit=e.target.value;save()});
+function label(v){return v<35?"eher Kampf der Religionen":v>65?"eher Austausch / Machtpolitik":"teils, teils"}
+$("copyAll").onclick=async()=>{const lines=["Islam und Christentum – ein Kampf der Kulturen? Bilanz",""];
+ DS.forEach(([t],i)=>{if(S.urt[i]!==undefined||S.why[i])lines.push(`DS ${i+1} ${t}: ${label(S.urt[i]??50)}${S.why[i]?" – "+S.why[i]:""}`)});
+ lines.push("","Fazit:",S.fazit);const txt=lines.join("\n");
+ try{await navigator.clipboard.writeText(txt);fb("Text kopiert – jetzt z. B. in ein Dokument einfügen.",true)}catch(e){$("codebox").value=txt;fb("Kopieren nicht möglich – der Text steht im Feld unten.",false)}};
+function fb(t,ok){const f=$("codeFb");f.textContent=t;f.className="fb show "+(ok?"ok":"no")}
+$("mkCode").onclick=()=>{$("codebox").value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$("codebox").select();fb("Code erzeugt. Kopieren und sicher aufbewahren.",true)};
+$("useCode").onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($("codebox").value.trim()))));S=Object.assign(blank(),o);save();renderAll();fb("Arbeitsstand geladen.",true)}catch(e){fb("Der Code ist ungültig.",false)}};
+$("reset").onclick=()=>{if(!$("reset").dataset.arm){$("reset").dataset.arm=1;$("reset").textContent="Wirklich? Nochmal klicken";setTimeout(()=>{delete $("reset").dataset.arm;$("reset").textContent="Alles zurücksetzen"},4000);return}
+ S=blank();save();renderAll();fb("Zurückgesetzt.",true)};
+
+function renderAll(){renderEvs();renderPairs(false);renderQs();renderUrt();$("fazitText").value=S.fazit;renderNav();renderTiles()}
+renderAll();if(S.last&&S.last!=="start")go(S.last);
+</script>
+</body>
+</html>
