@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gott will es? – DS 3 · Islam und Christentum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3efe6;--paper:#fffcf5;--ink:#172936;--soft:#4d5e66;--blue:#1F3864;--blue2:#DEEAF6;
+  --line:#d3d8d3;--ok:#226141;--okbg:#e2f1e7;--no:#9c322d;--nobg:#f8e7e2;--mid:#8a5a00;--midbg:#fbefd5;--gold:#f6cf73;
+  --sans:"Source Sans 3",system-ui,sans-serif;--serif:"Source Serif 4",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans)}
+header{background:var(--blue);color:#fdf8eb;padding:12px clamp(14px,4vw,48px);position:sticky;top:0;z-index:5}
+header .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+header h1{font:600 1.1rem var(--serif);margin:0}
+#saved{font-size:.85rem;opacity:.85;transition:opacity .3s}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+nav button{background:transparent;border:1px solid #6b7fa3;color:#fdf8eb;border-radius:999px;padding:5px 13px;font:600 .92rem var(--sans);cursor:pointer}
+nav button.on{background:var(--gold);color:var(--blue);border-color:var(--gold)}
+nav button .tick{margin-left:4px;color:#9fe0b4}
+nav button.on .tick{color:var(--ok)}
+main{max-width:900px;margin:0 auto;padding:22px clamp(14px,4vw,40px) 90px}
+section{display:none}section.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{font:700 1.55rem/1.2 var(--serif);color:var(--blue);margin:.2em 0 .35em}
+h3{font:700 1.1rem var(--serif);color:var(--blue);margin:0 0 .4em}
+.kicker{font:700 .8rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.lead{color:var(--soft);margin:0 0 16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0;box-shadow:0 3px 0 rgb(23 43 58/.05)}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:600 1rem var(--sans);cursor:pointer;text-decoration:none;display:inline-block}
+.btn.alt{background:var(--blue2);color:var(--blue)}
+.btn.ghost{background:transparent;color:var(--blue);border:1px solid #b9c6d8}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,nav button:focus-visible,textarea:focus-visible,input:focus-visible,.chip:focus-visible,.zone:focus-visible,.tile:focus-visible,summary:focus-visible{outline:3px solid #2E75B6;outline-offset:2px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+textarea,input[type=text]{font:inherit;color:inherit;border:1px solid #b9c2c6;border-radius:8px;padding:8px 10px;background:#fff;width:100%}
+textarea{min-height:80px;resize:vertical}
+.hero{text-align:center;padding:18px 0 4px}
+.hero img{max-width:min(420px,80%);height:auto;display:block;margin:0 auto 6px}
+.hero .q{font:700 clamp(1.9rem,5.5vw,2.9rem)/1.12 var(--serif);color:var(--blue);margin:6px 0 6px}
+.hero .sub{color:var(--soft);font-size:1.05rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:22px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-align:left;cursor:pointer;font:inherit;color:inherit;position:relative}
+.tile:hover{border-color:#9fb0c8}
+.tile b{display:block;font:700 1.05rem var(--serif);color:var(--blue);padding-right:22px}
+.tile span{color:var(--soft);font-size:.92rem}
+.tile .st{position:absolute;right:12px;top:12px;width:14px;height:14px;border-radius:50%;border:2px solid #b9c2c6}
+.tile .st.done{background:var(--ok);border-color:var(--ok)}
+.tile .st.part{background:linear-gradient(90deg,var(--ok) 50%,transparent 50%);border-color:var(--ok)}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:600;color:var(--blue)}
+.small{font-size:.9rem;color:var(--soft)}
+.fb{font-size:.95rem;margin-top:10px;padding:9px 12px;border-radius:8px}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.no{background:var(--nobg);color:var(--no)}.fb.mid{background:var(--midbg);color:var(--mid)}
+.mat{font:1rem/1.55 var(--serif);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:8px}
+.mat p{margin:.4em 0}
+.bausteine{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.bausteine button{background:var(--blue2);color:var(--blue);border:0;border-radius:999px;padding:5px 12px;font:600 .9rem var(--sans);cursor:pointer}
+footer{max-width:900px;margin:0 auto;padding:0 clamp(14px,4vw,40px) 40px;color:var(--soft);font-size:.8rem}
+/* Positionslinie */
+.pline{position:relative;margin:26px 4px 6px}
+.pline input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:34px;background:transparent;margin:0;position:relative;z-index:2}
+.pline input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#c9d6e8,#1F3864 50%,#c9d6e8)}
+.pline input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#c9d6e8,#1F3864 50%,#c9d6e8)}
+.pline input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--gold);border:3px solid var(--blue);margin-top:-11px;box-shadow:0 2px 4px rgb(0 0 0/.25)}
+.pline input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--gold);border:3px solid var(--blue)}
+.pline.unset input[type=range]::-webkit-slider-thumb{background:#fff;border-style:dashed;opacity:.8}
+.pline.unset input[type=range]::-moz-range-thumb{background:#fff;border-style:dashed;opacity:.8}
+.pline .ends{display:flex;justify-content:space-between;gap:16px;font-weight:600;color:var(--blue);font-size:.95rem}
+.pline .ends span:last-child{text-align:right}
+.pline .ghost{position:absolute;top:10px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#9aa7b0;border:2px solid #fff;z-index:3;pointer-events:none}
+.pline .ghost i{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font:600 .72rem var(--sans);color:var(--soft);white-space:nowrap;font-style:normal}
+.posword{text-align:center;font-weight:600;color:var(--soft);min-height:1.5em;margin-top:4px}
+@media (max-width:560px){body{font-size:16px}.card{padding:14px}nav button{padding:4px 10px;font-size:.85rem}}
+@media print{header,nav,.btns,.btn{display:none}section{display:block!important}body{background:#fff}}
+/* Zuordnen */
+.pool,.zone{background:#fff;border:2px dashed #b9c6d8;border-radius:12px;padding:10px;min-height:64px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.pool{background:transparent;border-color:transparent;padding:4px 0}
+.pool.target{border-color:#b9c6d8;background:#fff}
+.zones{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.zonewrap h4{margin:0 0 6px;font:700 .98rem var(--serif);color:var(--blue);display:flex;align-items:center;gap:6px}
+.zone{min-height:150px;flex-direction:column;flex-wrap:nowrap;cursor:pointer}
+.zone.hot,.pool.hot{border-color:var(--blue);background:var(--blue2)}
+.chip{background:var(--paper);border:1px solid #9fb0c8;border-radius:8px;padding:7px 11px;font:600 .95rem/1.25 var(--sans);color:var(--ink);cursor:grab;text-align:left;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.chip.sel{background:var(--gold);border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.chip.ok{background:var(--okbg);border-color:#7fb893}.chip.no{background:var(--nobg);border-color:#d99a90}
+.chip .hint{display:block;font-weight:400;font-size:.85rem;color:var(--no);margin-top:3px}
+.tip{font-size:.92rem;color:var(--soft);margin:4px 0 0}
+@media (max-width:640px){.zones{grid-template-columns:1fr}.zone{min-height:70px}}
+/* Auswahl-Buttons */
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.choices button{border:2px solid #b9c6d8;background:#fff;border-radius:999px;padding:6px 14px;font:600 .95rem var(--sans);cursor:pointer;color:var(--ink)}
+.choices button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.quote{font:italic 1rem/1.5 var(--serif);margin:8px 0 0;padding:4px 0 4px 12px;border-left:4px solid var(--blue2)}
+.quote small{display:block;font:normal .82rem var(--sans);color:var(--soft);margin-top:2px}
+.count{font:700 .85rem var(--sans);color:var(--soft)}
+.sumtab{width:100%;border-collapse:collapse;font-size:.93rem}
+.sumtab td,.sumtab th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.sumtab th{color:var(--blue);font-family:var(--serif)}
+@media (max-width:560px){.hero img{max-height:34vh;width:auto}#saved{font-size:.75rem}header h1{font-size:1rem}}
+.pool:empty::before{content:"Alle Begriffe sind verteilt. Zum Zurücklegen: Begriff antippen, dann hier tippen.";color:var(--soft);font-size:.9rem}
+
+.hero img{border-radius:10px;box-shadow:0 4px 14px rgb(0 0 0/.18)}
+.cap{font-size:.82rem;color:var(--soft);margin-top:4px}
+.claim{font:600 1.12rem/1.35 var(--serif)}
+.fc .num{display:inline-block;background:var(--blue);color:#fff;border-radius:6px;font:700 .85rem var(--sans);padding:1px 8px;margin-right:6px}
+.reveal{margin-top:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="row"><h1>DS 3 · Gott will es?</h1><span id="saved">Ihr Stand wird automatisch gespeichert.</span></div>
+  <nav><button data-s="start">Start</button><button data-s="s1">1 · Hintergründe<span class="tick" id="tk1"></span></button><button data-s="s2">2 · Faktencheck<span class="tick" id="tk2"></span></button><button data-s="s3">3 · Urteil<span class="tick" id="tk3"></span></button></nav>
+</header>
+<main>
+<section id="start">
+  <div class="hero"><img src="img/clermont.jpg" alt="Buchmalerei: Papst Urban II. predigt in Clermont vor Geistlichen und Rittern" width="572" height="536">
+  <div class="cap">Urban II. in Clermont, Buchmalerei, um 1474</div>
+  <div class="q">Gott will es?</div><div class="sub">Clermont, November 1095: Der Papst ruft zum Kreuzzug auf. Warum?</div></div>
+  <div class="tiles">
+    <button class="tile" data-go="s1"><span class="st" id="st1"></span><b>1 · Hintergründe</b><span>Zehn Begriffe ordnen</span></button>
+    <button class="tile" data-go="s2"><span class="st" id="st2"></span><b>2 · Faktencheck</b><span>Stimmt, was der Papst sagt?</span></button>
+    <button class="tile" data-go="s3"><span class="st" id="st3"></span><b>3 · Urteil</b><span>Gott will es – oder der Papst?</span></button>
+  </div>
+</section>
+
+<section id="s1">
+  <h2>Ein Aufruf mit Vorgeschichte</h2>
+  <p class="lead">Ordnen Sie die Begriffe den drei Bereichen zu. Tippen Sie einen Begriff an und dann den passenden Bereich, oder ziehen Sie ihn mit der Maus.</p>
+  <details class="card" id="m1box"><summary>M1 · Die Welt um 1095 (Darstellungstext) öffnen</summary><div class="mat">
+  <p>Westeuropa war um 1095 politisch zersplittert. Nach dem Zerfall des Karolingerreichs fehlte vielerorts eine starke Zentralgewalt. Besonders in Frankreich kämpften Grafen und Ritter in Fehden um Macht und Besitz; sie plünderten Dörfer und griffen sogar Kirchen und Klöster an. Zugleich war die Frömmigkeit tief: Viele Menschen sorgten sich um ihr Seelenheil und unternahmen zur Buße Pilgerfahrten, etwa nach Jerusalem.</p>
+  <p>Seit der Mitte des 11. Jahrhunderts wollte eine Reformbewegung die Kirche erneuern. Die Päpste beanspruchten nun, auch über den weltlichen Herrschern zu stehen. Daraus entstand der <b>Investiturstreit</b> mit dem römisch-deutschen Kaiser Heinrich IV. Papst <b>Urban II.</b> (Papst 1088–1099) war in einer schwierigen Lage: Heinrich unterstützte einen Gegenpapst, Clemens III., der zeitweise Rom beherrschte; auch mit dem französischen König lag Urban im Streit. Zugleich versuchten die Päpste, die gewalttätigen Ritter in den Dienst der Kirche zu stellen, und versprachen Kämpfern für die Kirche schon vor 1095 geistlichen Lohn.</p>
+  <p>Im Osten bestand das christliche <b>Byzantinische Reich</b> mit Konstantinopel, der größten Stadt der Christenheit. Seit 1054 waren die römische und die griechisch-orthodoxe Kirche jedoch getrennt (Schisma). Türkische <b>Seldschuken</b>, die zum Islam übergetreten waren, hatten Byzanz 1071 bei Manzikert schwer geschlagen und große Teile Kleinasiens erobert. 1095 bat Kaiser Alexios I. den Papst um militärische Hilfe – zu einer Zeit, als das Seldschukenreich selbst durch Thronstreitigkeiten geschwächt war.</p>
+  <p><b>Jerusalem</b> stand seit 637 unter muslimischer Herrschaft. Christliche Pilger konnten die Stadt dennoch besuchen; viele muslimische Herrscher schätzten sie als Einnahmequelle. Gefährlich waren die Reisen wegen Unwettern, Piraten und Räubern schon immer. 1009 ließ der Kalif al-Hakim die Grabeskirche zerstören oder schwer beschädigen; bereits sein Nachfolger erlaubte den Wiederaufbau.</p>
+  <p>Im November 1095 rief Urban II. am Ende einer Kirchenversammlung im französischen <b>Clermont</b> zu einem bewaffneten Zug nach Jerusalem auf und versprach allen Teilnehmern die Vergebung ihrer Sünden. Wanderprediger verbreiteten den Aufruf. 1096 brachen Zehntausende auf; im Juli 1099 eroberten die Kreuzfahrer Jerusalem.</p>
+  </div></details>
+  <div class="card">
+    <div class="pool" id="pool" tabindex="0" aria-label="Begriffssammlung"></div>
+    <div class="zones">
+      <div class="zonewrap"><h4>Lage in Westeuropa</h4><div class="zone" id="z_west" aria-label="Lage in Westeuropa"></div></div>
+      <div class="zonewrap"><h4>Interessen des Papstes</h4><div class="zone" id="z_papst" aria-label="Interessen des Papstes"></div></div>
+      <div class="zonewrap"><h4>Lage im Osten und in Jerusalem</h4><div class="zone" id="z_ost" aria-label="Lage im Osten und in Jerusalem"></div></div>
+    </div>
+    <div class="btns"><button class="btn" id="chk1">Prüfen</button><button class="btn ghost" id="rst1">Alles zurücksetzen</button><span class="count" id="cnt1" style="align-self:center"></span></div>
+    <div id="fb1"></div>
+  </div>
+  <div class="btns"><button class="btn alt" data-go="s2">Weiter: Faktencheck ▶</button></div>
+</section>
+
+<section id="s2">
+  <h2>Faktencheck: Stimmt, was der Papst sagt?</h2>
+  <p class="lead">Vier Behauptungen aus den Fassungen der Rede (M2–M4). Prüfen Sie jede mithilfe von M1, dann gleichen Sie ab.</p>
+  <div id="fcs"></div>
+  <div class="card" id="fcsum" hidden><h3>Ihr Faktencheck im Überblick</h3><div id="fcsumtab"></div></div>
+  <div class="btns"><button class="btn ghost" data-go="s1">◀ Hintergründe</button><button class="btn alt" data-go="s3">Weiter: Urteil ▶</button></div>
+</section>
+
+<section id="s3">
+  <h2>Gott will es – oder der Papst?</h2>
+  <div class="card"><p class="claim">Was gab den Ausschlag für den Aufruf von 1095?</p><div id="pl3"></div></div>
+  <div class="card"><h3>Ihr Urteil</h3>
+    <p class="small">Satzbausteine antippen, um sie an der Schreibmarke einzufügen:</p>
+    <div class="bausteine" id="bs"></div>
+    <textarea id="urteil" style="min-height:170px" placeholder="Ihr Urteil in einem zusammenhängenden Text …"></textarea>
+    <details><summary>Ihre Ergebnisse aus Teil 1 und 2 als Gedächtnisstütze</summary><div id="memo" class="small"></div></details>
+  </div>
+  <div class="card"><h3>Sichern und abgeben</h3><div class="btns" style="margin-top:6px"><button class="btn" id="cp">Ergebnis kopieren</button><button class="btn alt" id="dl">Als Textdatei speichern</button></div></div>
+  <div class="btns"><button class="btn ghost" data-go="s2">◀ Faktencheck</button></div>
+</section>
+</main>
+<footer>Bild: Urban II. auf dem Konzil von Clermont, Buchmalerei aus Sébastien Mamerot: Les Passages d’outremer, um 1474, BnF Fr. 5594, fol. 19r (gemeinfrei, über Wikimedia Commons). Ihr Stand wird nur in diesem Browser gespeichert.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function makeStore(KEY,blank){
+  let S;try{S=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){S=blank()}
+  let t;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));const el=$("saved");if(el){el.textContent="✓ gespeichert "+new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});}}catch(e){const el=$("saved");if(el)el.textContent="⚠ Speichern nicht möglich";}};
+  const soon=()=>{clearTimeout(t);t=setTimeout(save,250)};
+  window.addEventListener("pagehide",save);document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
+  return {get S(){return S},set S(v){S=v},save,soon};
+}
+function setupNav(store,onShow){
+  const btns=[...document.querySelectorAll("nav button[data-s]")];
+  const show=id=>{document.querySelectorAll("main section").forEach(s=>s.classList.toggle("on",s.id===id));
+    btns.forEach(b=>b.classList.toggle("on",b.dataset.s===id));store.S.tab=id;store.soon();window.scrollTo({top:0});onShow&&onShow(id)};
+  btns.forEach(b=>b.onclick=()=>show(b.dataset.s));
+  document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)show(g.dataset.go)});
+  show(store.S.tab&&$(store.S.tab)?store.S.tab:btns[0].dataset.s);
+  return show;
+}
+function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type||"text/plain;charset=utf-8"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+async function copyText(text,btn){try{await navigator.clipboard.writeText(text);if(btn){const o=btn.textContent;btn.textContent="✓ kopiert";setTimeout(()=>btn.textContent=o,1600)}}catch(e){download("ergebnis.txt",text)}}
+function insertAt(ta,txt){const s=ta.selectionStart??ta.value.length,e=ta.selectionEnd??s;const pre=ta.value.slice(0,s),post=ta.value.slice(e);const sep=pre&&!/\s$/.test(pre)?" ":"";ta.value=pre+sep+txt+post;const p=(pre+sep+txt).length;ta.focus();ta.setSelectionRange(p,p);ta.dispatchEvent(new Event("input",{bubbles:true}))}
+/* Positionslinie: el = container, opts {left,right,value,ghost:[{v,label}],onChange} */
+function pline(el,o){
+  el.classList.add("pline");
+  el.innerHTML=`<div class="ghosts"></div><input type="range" min="0" max="100" step="1" aria-label="${esc(o.aria||"Position")}" value="${o.value??50}"><div class="ends"><span>◀ ${esc(o.left)}</span><span>${esc(o.right)} ▶</span></div><div class="posword"></div>`;
+  const r=el.querySelector("input"),pw=el.querySelector(".posword");
+  const word=v=>v==null?"Noch keine Position: Regler antippen oder ziehen":v<15?"klar: "+o.left:v<38?"eher: "+o.left:v<=62?"unentschieden / beides":v<=85?"eher: "+o.right:"klar: "+o.right;
+  const upd=v=>{el.classList.toggle("unset",v==null);pw.textContent=word(v)};
+  const gh=el.querySelector(".ghosts");
+  (o.ghost||[]).forEach(g=>{if(g.v==null)return;const d=document.createElement("div");d.className="ghost";d.style.left=`calc(15px + (100% - 30px) * ${g.v/100})`;d.innerHTML=`<i>${esc(g.label)}</i>`;gh.appendChild(d)});
+  upd(o.value);
+  r.addEventListener("input",()=>{const v=+r.value;upd(v);o.onChange&&o.onChange(v)});
+  r.addEventListener("pointerdown",()=>{if(el.classList.contains("unset")){setTimeout(()=>{upd(+r.value);o.onChange&&o.onChange(+r.value)},0)}});
+  return r;
+}
+/* Zuordnen per Antippen oder Ziehen. cfg: {pool, zones:[{id,el}], items:[{id,text}], get():{itemId:zoneId}, set(itemId,zoneId|null)} */
+function sorter(cfg){
+  let sel=null;
+  const render=()=>{
+    const map=cfg.get();
+    [cfg.pool,...cfg.zones.map(z=>z.el)].forEach(e=>e.innerHTML="");
+    cfg.items.forEach(it=>{const z=map[it.id];const host=z?cfg.zones.find(q=>q.id===z)?.el:cfg.pool;const b=document.createElement("button");
+      b.className="chip"+(sel===it.id?" sel":"")+(cfg.mark&&cfg.mark[it.id]?" "+cfg.mark[it.id].cls:"");b.draggable=true;b.dataset.id=it.id;
+      b.innerHTML=esc(it.text)+(cfg.mark&&cfg.mark[it.id]&&cfg.mark[it.id].hint?`<span class="hint">${esc(cfg.mark[it.id].hint)}</span>`:"");
+      b.setAttribute("aria-pressed",sel===it.id);
+      b.onclick=e=>{e.stopPropagation();if(sel&&sel!==it.id){drop(map[it.id]||null);return}sel=sel===it.id?null:it.id;render()};
+      b.ondragstart=e=>{sel=it.id;e.dataTransfer.setData("text/plain",it.id);e.dataTransfer.effectAllowed="move"};
+      (host||cfg.pool).appendChild(b)});
+    cfg.pool.classList.toggle("target",!!sel||cfg.pool.children.length===0);
+    if(cfg.onRender)cfg.onRender();
+  };
+  const drop=(zid)=>{if(!sel)return;cfg.set(sel,zid);if(cfg.mark)delete cfg.mark[sel];sel=null;render()};
+  const hook=(el,zid)=>{el.addEventListener("click",()=>drop(zid));
+    el.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target===el){e.preventDefault();drop(zid)}});
+    el.addEventListener("dragover",e=>{e.preventDefault();el.classList.add("hot")});
+    el.addEventListener("dragleave",()=>el.classList.remove("hot"));
+    el.addEventListener("drop",e=>{e.preventDefault();el.classList.remove("hot");sel=e.dataTransfer.getData("text/plain")||sel;drop(zid)})};
+  hook(cfg.pool,null);cfg.zones.forEach(z=>{z.el.tabIndex=0;hook(z.el,z.id)});
+  render();return {render,clearSel(){sel=null;render()}};
+}
+
+const ZONES={west:"Lage in Westeuropa",papst:"Interessen des Papstes",ost:"Lage im Osten und in Jerusalem"};
+const TERMS=[
+ {id:"t1",text:"Fehden und Plünderungen der Ritter",z:"west",hint:"M1, 1. Absatz: Wo kämpften Grafen und Ritter?"},
+ {id:"t2",text:"Sorge um das Seelenheil",z:"west",hint:"M1, 1. Absatz: Es geht um die Frömmigkeit der Menschen in Westeuropa."},
+ {id:"t3",text:"Investiturstreit mit Heinrich IV.",z:"papst",hint:"M1, 2. Absatz: Wessen Machtanspruch stand hier auf dem Spiel?"},
+ {id:"t4",text:"Gegenpapst Clemens III.",z:"papst",hint:"M1, 2. Absatz: Für wen war der Gegenpapst ein Problem?"},
+ {id:"t5",text:"Ritter in den Dienst der Kirche stellen",z:"papst",hint:"M1, 2. Absatz: Wer verfolgte dieses Ziel?"},
+ {id:"t6",text:"Schisma von 1054",z:"ost",hint:"M1, 3. Absatz: Trennung von römischer und griechisch-orthodoxer Kirche."},
+ {id:"t7",text:"Niederlage bei Manzikert 1071",z:"ost",hint:"M1, 3. Absatz: Wer wurde hier geschlagen?"},
+ {id:"t8",text:"Hilferuf Alexios’ I.",z:"ost",hint:"M1, 3. Absatz: Wer war Alexios?"},
+ {id:"t9",text:"Zerstörung der Grabeskirche 1009",z:"ost",hint:"M1, 4. Absatz: Wo steht die Grabeskirche?"},
+ {id:"t10",text:"Gefahren für Pilger",z:"ost",hint:"M1, 4. Absatz: Auf dem Weg nach Jerusalem."},
+];
+const VERD=["stimmt","übertrieben","nicht überprüfbar"];
+const FC=[
+ {claim:"Die Türken sind bis zum Bosporus vorgedrungen und haben die Christen mehrfach besiegt.",
+  quotes:[["„Die meisten von euch wissen bereits, dass die Türken […] bis zum Mittelmeer und zum Bosporus vorgedrungen sind. Diese Eindringlinge haben […] die schon siebenfach besiegten Christen mit militärischer Gewalt überwunden.“","Fulcher (M2)"]],
+  befund:"Stimmt im Kern: Die Seldschuken hatten Byzanz 1071 bei Manzikert geschlagen und große Teile Kleinasiens erobert. Aber das lag über 20 Jahre zurück, und 1095 war das Seldschukenreich selbst durch Thronstreitigkeiten geschwächt.",
+  best:0,fb:{0:["ok","Gut geprüft. Ergänzen Sie: Die Bedrohung war real, aber nicht neu."],1:["mid","Vertretbar, wenn Sie damit meinen, dass die Lage 1095 nicht mehr akut war. Die Eroberungen selbst sind aber belegt."],2:["no","M1 bestätigt die Eroberungen ausdrücklich (3. Absatz)."]}},
+ {claim:"Die Kirchen wurden zerstört.",
+  quotes:[["„Die Kirchen wurden zerstört und das Reich Gottes verwüstet.“","Fulcher (M2)"],["„… die Kirchen Gottes entweder von Grund auf zerstört oder für den Ritus ihrer eigenen Heiligen in Beschlag genommen …“","Robert von Reims (M4)"]],
+  befund:"M1 nennt nur die Grabeskirche: 1009 zerstört oder schwer beschädigt, also 86 Jahre vor der Rede. Schon der Nachfolger des Kalifen erlaubte den Wiederaufbau.",
+  best:1,fb:{1:["ok","Gut geprüft: ein einzelnes, lange zurückliegendes Ereignis wird verallgemeinert."],0:["mid","Teilweise: Eine Kirche wurde tatsächlich zerstört. Aber wann – und wurde sie wieder aufgebaut?"],2:["no","M1 liefert hier einen klaren Befund (4. Absatz)."]}},
+ {claim:"Christen und Pilger im Osten werden getötet und verschleppt.",
+  quotes:[["„Dabei haben sie viele unserer Glaubensbrüder getötet oder in die Gefangenschaft verschleppt.“","Fulcher (M2)"],["„… die Gefangenen teils in ihr Land verschleppt, teils auch elendiglich abgeschlachtet …“","Robert von Reims (M4)"]],
+  befund:"Pilger konnten Jerusalem seit 637 unter muslimischer Herrschaft besuchen; viele Herrscher schätzten sie als Einnahmequelle. Gefahren durch Unwetter, Piraten und Räuber gab es immer, eine gezielte Verfolgung nennt M1 nicht.",
+  best:1,fb:{1:["ok","Gut geprüft: Die Rede malt eine systematische Verfolgung, die M1 nicht stützt."],0:["no","M1 zeigt das Gegenteil: Pilgerreisen waren möglich (4. Absatz)."],2:["mid","Einzelne Gewalttaten lassen sich mit M1 nicht ausschließen. Aber M1 sagt einiges über die Lage der Pilger. Schauen Sie in den 4. Absatz."]}},
+ {claim:"„Christus befiehlt es.“ Gott will den Kreuzzug.",
+  quotes:[["„… ich flehe euch an – nein, nicht ich, sondern Gott der Herr …“","Fulcher (M2)"],["„Christus aber befiehlt es.“","Gesta (M3)"]],
+  befund:"Ob Gott etwas will, lässt sich historisch nicht prüfen. Prüfen lässt sich aber, wem der Aufruf nützte: M1 zeigt handfeste Interessen des Papstes (Investiturstreit, Gegenpapst, Lenkung der Ritter).",
+  best:2,fb:{2:["ok","Genau. Und damit stellt sich die Frage nach den Interessen des Papstes."],0:["no","Eine Glaubensaussage kann eine historische Quelle weder bestätigen noch widerlegen."],1:["no","Eine Glaubensaussage kann man nicht „übertreiben“. Sie lässt sich historisch gar nicht prüfen."]}},
+];
+const BS=["Für eine religiöse Begründung spricht, dass …","Allerdings zeigt der Faktencheck, dass …","Hinzu kommen die Interessen des Papstes, denn …","Insgesamt komme ich zu dem Urteil, dass …"];
+const store=makeStore("ic-ds3-gott-will-es-v1",()=>({map:{},checked:false,fc:FC.map(()=>({v:null,note:"",open:false})),pos:null,urteil:"",tab:null}));
+const S=()=>store.S;
+// --- Teil 1
+const mark={};
+const so=sorter({pool:$("pool"),zones:Object.keys(ZONES).map(id=>({id,el:$("z_"+id)})),items:TERMS,get:()=>S().map,
+  set:(i,z)=>{if(z)S().map[i]=z;else delete S().map[i];store.soon();upd1()},mark});
+function check1(){let ok=0;TERMS.forEach(t=>{const z=S().map[t.id];if(!z)return;if(z===t.z){mark[t.id]={cls:"ok"};ok++}else mark[t.id]={cls:"no",hint:t.hint}});
+  S().checked=true;store.soon();so.render();const n=Object.keys(S().map).length;
+  $("fb1").innerHTML=`<div class="fb ${ok===10?"ok":"mid"}">${ok===10?"Alle zehn richtig. Gut gemacht! Überlegen Sie jetzt: Welche Chancen bot der Hilferuf aus Byzanz dem Papst? (Aufgabe 2 auf dem AB)":`${ok} von ${n} zugeordneten Begriffen passen.${n<10?` Noch ${10-n} offen.`:""} Rot markierte Begriffe haben einen Tipp. Verschieben Sie sie und prüfen Sie erneut.`}</div>`;upd1()}
+function upd1(){const n=Object.keys(S().map).length;$("cnt1").textContent=`${n} / 10 zugeordnet`;ticks()}
+$("chk1").onclick=check1;
+$("rst1").onclick=()=>{S().map={};for(const k in mark)delete mark[k];$("fb1").innerHTML="";store.soon();so.render();upd1()};
+// --- Teil 2
+function buildFC(){$("fcs").innerHTML=FC.map((f,i)=>`<div class="card fc" id="fc${i}"><span class="num">${i+1}</span><span class="claim">${esc(f.claim)}</span>
+  ${f.quotes.map(q=>`<div class="quote">${esc(q[0])}<small>${esc(q[1])}</small></div>`).join("")}
+  <p class="small" style="margin:12px 0 4px">Was steht dazu in M1?</p><input type="text" id="note${i}" placeholder="Befund in M1, in Stichworten">
+  <div class="choices" role="group" aria-label="Bewertung">${VERD.map((v,j)=>`<button data-fc="${i}" data-v="${j}">${v}</button>`).join("")}</div>
+  <div class="reveal" id="rv${i}"></div></div>`).join("");
+  FC.forEach((f,i)=>{const n=$("note"+i);n.value=S().fc[i].note||"";n.oninput=()=>{S().fc[i].note=n.value;store.soon()}});
+  document.querySelectorAll("[data-fc]").forEach(b=>b.onclick=()=>{const i=+b.dataset.fc;S().fc[i].v=+b.dataset.v;store.soon();renderFC()});
+}
+function renderFC(){FC.forEach((f,i)=>{const st=S().fc[i];document.querySelectorAll(`[data-fc="${i}"]`).forEach(b=>{b.classList.toggle("on",+b.dataset.v===st.v);b.setAttribute("aria-pressed",+b.dataset.v===st.v)});
+  const rv=$("rv"+i);
+  if(st.v==null){rv.innerHTML="";return}
+  if(!st.open){rv.innerHTML=`<button class="btn alt" data-open="${i}">Mit M1 abgleichen</button>`;rv.querySelector("button").onclick=()=>{st.open=true;store.soon();renderFC()};return}
+  const [c,t]=f.fb[st.v];rv.innerHTML=`<div class="fb ${c}">${esc(t)}</div><div class="mat" style="font-size:.95rem"><b>Befund in M1:</b> ${esc(f.befund)}</div>`});
+  const done=S().fc.every(x=>x.v!=null&&x.open);$("fcsum").hidden=!done;
+  if(done)$("fcsumtab").innerHTML=`<table class="sumtab"><tr><th>Behauptung</th><th>Ihre Bewertung</th></tr>${FC.map((f,i)=>`<tr><td>${esc(f.claim)}</td><td>${VERD[S().fc[i].v]}</td></tr>`).join("")}</table><p class="small">Was fällt auf, wenn man alle vier Zeilen zusammen liest?</p>`;
+  ticks()}
+// --- Teil 3
+pline($("pl3"),{left:"Gott will es: religiöse Gründe",right:"Der Papst will es: Machtinteressen",value:S().pos,aria:"Position Urteil",onChange:v=>{S().pos=v;store.soon();ticks()}});
+$("bs").innerHTML=BS.map((b,i)=>`<button data-b="${i}">${esc(b)}</button>`).join("");
+const ta=$("urteil");ta.value=S().urteil||"";ta.oninput=()=>{S().urteil=ta.value;store.soon();ticks()};
+document.querySelectorAll("[data-b]").forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>insertAt(ta,(ta.value&&!/\n$/.test(ta.value)?"\n":"")+BS[+b.dataset.b].replace(" …"," "))});
+function memo(){const m=S().map;const by=z=>TERMS.filter(t=>m[t.id]===z).map(t=>t.text).join(", ")||"–";
+  $("memo").innerHTML=Object.entries(ZONES).map(([z,l])=>`<p><b>${l}:</b> ${esc(by(z))}</p>`).join("")+`<p><b>Faktencheck:</b> ${FC.map((f,i)=>`${i+1}. ${S().fc[i].v==null?"–":VERD[S().fc[i].v]}`).join(" · ")}</p>`}
+function asText(){const m=S().map;let o="DS 3 · Gott will es?\n\n1 · Hintergründe\n";
+  for(const [z,l] of Object.entries(ZONES))o+=`${l}: ${TERMS.filter(t=>m[t.id]===z).map(t=>t.text).join("; ")||"–"}\n`;
+  o+="\n2 · Faktencheck\n";FC.forEach((f,i)=>{const s=S().fc[i];o+=`${i+1}. ${f.claim}\n   Befund in M1: ${s.note||"–"}\n   Bewertung: ${s.v==null?"–":VERD[s.v]}\n`});
+  const v=S().pos;o+=`\n3 · Urteil: ${v==null?"–":v<38?"eher religiöse Gründe":v<=62?"beides gleichermaßen":"eher Machtinteressen des Papstes"}\n${(S().urteil||"").trim()}\n`;return o}
+$("cp").onclick=e=>copyText(asText(),e.target);$("dl").onclick=()=>download("DS3_Gott-will-es.txt",asText());
+function ticks(){const d1=Object.keys(S().map).length===10,p1=Object.keys(S().map).length>0;
+  const d2=S().fc.every(x=>x.v!=null&&x.open),p2=S().fc.some(x=>x.v!=null);
+  const d3=S().pos!=null&&(S().urteil||"").trim().length>80,p3=S().pos!=null||(S().urteil||"").trim().length>0;
+  [[d1,p1],[d2,p2],[d3,p3]].forEach(([d,p],i)=>{$("tk"+(i+1)).textContent=d?"✓":"";$("st"+(i+1)).className="st "+(d?"done":p?"part":"")})}
+buildFC();renderFC();upd1();
+if(S().checked)check1();
+setupNav(store,id=>{if(id==="s3")memo()});
+</script>
+</body>
+</html>
